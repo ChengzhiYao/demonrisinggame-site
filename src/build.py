@@ -153,7 +153,14 @@ def render(lang):
                           "offers": {"@type": "Offer", "url": "https://store.steampowered.com/app/4753210/", "availability": "https://schema.org/PreOrder"}}, ensure_ascii=False)
     t['font_face'] = zh_font_face() if lang == 'zh' else ''
     page = open(os.path.join(SRC, 'page.html'), encoding='utf-8').read()
+    page = bust(page)
     return re.sub(r'\{\{(\w+)\}\}', lambda m: str(t[m.group(1)]), page)
+
+def bust(text):
+    for f in ('site.css', 'castle.js', 'journey.js'):
+        h = hashlib.sha1(open(os.path.join(SRC, f), 'rb').read()).hexdigest()[:8]
+        text = text.replace(f'"/{f}"', f'"/{f}?v={h}"')
+    return text
 
 def zh_text():
     chars = set()
@@ -234,7 +241,7 @@ def shell(lang, title, desc, path, inner, image='/img/og.jpg', ld=''):
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{SITE}{path}">
 <link rel="icon" href="/img/icon.png"><meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="{SITE}{image}"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/site.css">{ff}{ld}</head><body class="blog lang-{lang}">
+<link rel="stylesheet" href="/site.css?v={hashlib.sha1(open(os.path.join(SRC, 'site.css'), 'rb').read()).hexdigest()[:8]}">{ff}{ld}</head><body class="blog lang-{lang}">
 <header class="topbar"><a class="brand" href="{t['path']}">Demon Rising</a><nav><a class="mini" href="/blog/">{esc(t['devlog'])}</a>
 <a class="mini red" href="{esc(FULL)}&amp;utm_medium=blog_nav" rel="noopener">{esc(t['wishlist'])}</a></nav></header>
 {inner}
