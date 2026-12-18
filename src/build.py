@@ -246,7 +246,7 @@ def main():
     os.makedirs(os.path.join(OUT, 'zh'))
     for d in ('img', 'shots', 'ui', 'fonts'):
         shutil.copytree(os.path.join(ROOT, d), os.path.join(OUT, d), ignore=shutil.ignore_patterns('*.txt', '*.hash'))
-    shutil.copy(os.path.join(ROOT, 'fonts', 'ark_pixel_OFL.txt'), os.path.join(OUT, 'fonts'))
+    for lic in ('ark_pixel_OFL.txt', 'lilita_one_OFL.txt'): shutil.copy(os.path.join(ROOT, 'fonts', lic), os.path.join(OUT, 'fonts'))
     for f in ('site.css', 'castle.js', 'journey.js'): shutil.copy(os.path.join(SRC, f), OUT)
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(render('en'))
     open(os.path.join(OUT, 'zh', 'index.html'), 'w', encoding='utf-8').write(render('zh'))
