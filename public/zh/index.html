@@ -27,6 +27,7 @@
 <body class="journey lang-zh">
 <main id="stage" aria-live="polite">
   <canvas id="castle" aria-hidden="true"></canvas>
+  <canvas id="embers" aria-hidden="true"></canvas>
 
   <!-- 0 · GATE -->
   <section class="scene gate is-on" id="gate" data-room="城门" data-emblem="castle_core">
@@ -48,7 +49,7 @@
   <!-- 1 · PROLOGUE -->
   <section class="scene prologue" id="prologue" data-room="旧大厅" data-emblem="dungeon">
     <img class="bg" src="/shots/story.webp" alt="" loading="lazy">
-    <div class="parchment">
+    <div class="world"><div class="rig"><div class="parchment">
       <h2>魔王归来</h2>
       <p class="type" data-type>你的城堡成了废墟，大军几乎死光。一个贪婪的国王统治着这片土地，四处追杀最后的魔族。
 
@@ -57,12 +58,13 @@
         <button class="pbtn dark" data-go="recruit">跳过</button>
         <button class="pbtn red" data-go="recruit">往里走</button>
       </div>
-    </div>
+    </div></div></div>
   </section>
 
   <!-- 2 · RECRUITMENT OFFICE -->
   <section class="scene room" id="recruit" data-room="招聘所" data-emblem="recruit_office">
     <img class="bg" src="/shots/recruit.webp" alt="" loading="lazy">
+    <div class="world"><div class="rig">
     <figure class="shot"><img src="/shots/recruit.webp" alt="在招聘所面试魔将" loading="lazy" data-shot></figure>
     <div class="slam" data-slam></div>
     <aside class="panel">
@@ -93,11 +95,13 @@
       <div class="after" data-step="after" hidden><p>违约的话，他会走人，整支队伍都不太信你了，下一个来应聘的还会先要押金。</p></div>
       <button class="gbtn gbtn-act" data-act="hire" hidden><img src="/ui/emblem_recruit_office.png" alt="">录用 · 立约</button>
     </aside>
+    </div></div>
   </section>
 
   <!-- 3 · SYNERGY SPIRE -->
   <section class="scene room" id="spire" data-room="主塔" data-emblem="armory">
     <img class="bg" src="/shots/fusing.webp" alt="" loading="lazy">
+    <div class="world"><div class="rig">
     <figure class="shot"><img src="/shots/fusing.webp" alt="三个魔将融合成一个" loading="lazy" data-shot></figure>
     <aside class="panel">
       <div class="kicker">第二间 · 变强</div>
@@ -106,11 +110,13 @@
       <button class="gbtn gbtn-act" data-act="fuse"><img src="/ui/btn_eyes.png" alt="">融合</button>
       <button class="gbtn gbtn-act" data-act="awaken" hidden><img src="/ui/emblem_castle_core.png" alt="">觉醒</button>
     </aside>
+    </div></div>
   </section>
 
   <!-- 4 · THE LOOKOUT -->
   <section class="scene room" id="lookout" data-room="瞭望台" data-emblem="war_room">
     <img class="bg" src="/shots/map.webp" alt="" loading="lazy">
+    <div class="world"><div class="rig">
     <figure class="shot"><img src="/shots/map.webp" alt="方块世界地图" loading="lazy" data-shot></figure>
     <aside class="panel">
       <div class="kicker">第三间 · 征服</div>
@@ -123,11 +129,13 @@
       <p>难度越往上，世界变得越厉害：冬天、着火的村子、血月，还有更糟的。</p>
       <div class="tier-row"><figure class="tier"><img src="/shots/tiers/a0.webp" alt="Difficulty A0" loading="lazy"><figcaption><b>A0</b> 原野</figcaption></figure><figure class="tier"><img src="/shots/tiers/a1.webp" alt="Difficulty A1" loading="lazy"><figcaption><b>A1</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a2.webp" alt="Difficulty A2" loading="lazy"><figcaption><b>A2</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a3.webp" alt="Difficulty A3" loading="lazy"><figcaption><b>A3</b> 冬天</figcaption></figure><figure class="tier"><img src="/shots/tiers/a4.webp" alt="Difficulty A4" loading="lazy"><figcaption><b>A4</b> 村子在烧</figcaption></figure><figure class="tier"><img src="/shots/tiers/a5.webp" alt="Difficulty A5" loading="lazy"><figcaption><b>A5</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a6.webp" alt="Difficulty A6" loading="lazy"><figcaption><b>A6</b> 血月</figcaption></figure><figure class="tier"><img src="/shots/tiers/a7.webp" alt="Difficulty A7" loading="lazy"><figcaption><b>A7</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a8.webp" alt="Difficulty A8" loading="lazy"><figcaption><b>A8</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a9.webp" alt="Difficulty A9" loading="lazy"><figcaption><b>A9</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a10.webp" alt="Difficulty A10" loading="lazy"><figcaption><b>A10</b> 崩塌</figcaption></figure></div>
     </div>
+    </div></div>
   </section>
 
   <!-- 5 · BATTLEFIELD -->
   <section class="scene room" id="battle" data-room="战场" data-emblem="battle">
     <img class="bg" src="/shots/siege.webp" alt="" loading="lazy">
+    <div class="world"><div class="rig">
     <figure class="shot"><img src="/shots/siege.webp" alt="守城战" loading="lazy" data-shot></figure>
     <aside class="panel">
       <div class="kicker">第四间 · 开打</div>
@@ -139,11 +147,13 @@
         <button class="gbtn gbtn-act" data-act="boss"><img src="/ui/emblem_boss.png" alt="">迎战首领</button>
       </div>
     </aside>
+    </div></div>
   </section>
 
   <!-- 6 · THE FIRST HERO -->
   <section class="scene room" id="hero" data-room="最初的勇者" data-emblem="council">
     <img class="bg" src="/shots/firsthero.webp" alt="" loading="lazy">
+    <div class="world"><div class="rig">
     <figure class="shot"><img src="/shots/firsthero.webp" alt="和最初的勇者交战" loading="lazy" data-shot></figure>
     <aside class="panel">
       <div class="kicker">第五间 · 记得你的人</div>
@@ -151,6 +161,7 @@
       <p>有一个勇者会把记忆带到下一局：你们见过几次、谁赢了、她心里怎么想。</p>
       <p class="quote">输给她一次，她会一直提。</p>
     </aside>
+    </div></div>
   </section>
 
   <!-- 7 · THRONE -->
@@ -172,7 +183,7 @@
     <div class="plate"><img src="/ui/emblem_castle_core.png" alt="" data-hud-emblem><div><strong data-hud-room>城门</strong><small data-hud-depth>魔王城</small></div><button class="plate-back" data-act="back" hidden>返回</button></div>
     <div class="hud-right">
       <a class="mini" href="/" hreflang="en">English</a>
-      <a class="mini red" href="https://store.steampowered.com/app/4753210/?utm_source=site&utm_medium=hud" rel="noopener">愿望单</a>
+      <a class="steam-btn" href="https://store.steampowered.com/app/4753210/?utm_source=site&utm_medium=hud" rel="noopener"><img src="/ui/btn_skull.png" alt="">去 Steam 看看</a>
     </div>
   </header>
   <nav class="path" aria-label="魔王城的房间"><button class="node" aria-label="城门"><img src="/ui/emblem_castle_core.png" alt=""><span class="tip">城门</span></button><button class="node" aria-label="旧大厅"><img src="/ui/emblem_dungeon.png" alt=""><span class="tip">旧大厅</span></button><button class="node" aria-label="招聘所"><img src="/ui/emblem_recruit_office.png" alt=""><span class="tip">招聘所</span></button><button class="node" aria-label="主塔"><img src="/ui/emblem_armory.png" alt=""><span class="tip">主塔</span></button><button class="node" aria-label="瞭望台"><img src="/ui/emblem_war_room.png" alt=""><span class="tip">瞭望台</span></button><button class="node" aria-label="战场"><img src="/ui/emblem_battle.png" alt=""><span class="tip">战场</span></button><button class="node" aria-label="最初的勇者"><img src="/ui/emblem_council.png" alt=""><span class="tip">最初的勇者</span></button><button class="node" aria-label="王座"><img src="/ui/emblem_castle_core.png" alt=""><span class="tip">王座</span></button></nav>
@@ -182,15 +193,18 @@
 
   <!-- CODEX -->
   <div class="codex" role="dialog" aria-modal="true" aria-labelledby="codex-h" hidden>
-    <div class="codex-in">
-      <button class="codex-x" data-act="codex-close" aria-label="Close">✕</button>
-      <h2 id="codex-h">魔典</h2>
-      <p>招兵买马，一条路一条路地征服这个方块世界。不过先得把人招进来：每个魔将都有自己的心思，会跟你讨价还价、藏着过去、会记仇，也记得你怎么待过他。这一切都由游戏里一个小小的 AI 模型驱动，就在你自己的电脑上跑。</p>
-      <div class="cfeat"><article><img src="/img/contract_zh.webp" alt="先讨价还价，再签血契。" loading="lazy" width="1280" height="720"><h4>先讨价还价，再签血契。</h4><p>直接打字面试求职者。你说「两天后给你 40 灵魂」，他们会答应、加码，或者要你押点东西。谈妥了用鼠标亲笔签下契约。</p></article><article><img src="/img/haggle_zh.webp" alt="有自己心思的魔将" loading="lazy" width="1280" height="720"><h4>有自己心思的魔将</h4><p>求职者会在等级和过去上撒谎。工资给少了，他们会抱怨、偷东西，甚至走人。</p></article><article><img src="/img/kill_zh.webp" alt="有冲击力的自动战斗" loading="lazy" width="1280" height="720"><h4>有冲击力的自动战斗</h4><p>特写、慢动作、震碎屏幕的最后一击、三杀大字，每一章都有自己的战场。</p></article><article><img src="/img/boss_zh.webp" alt="记仇的首领" loading="lazy" width="1280" height="720"><h4>记仇的首领</h4><p>圣城派来了英雄。每个首领都会换阶段，难度越高见到的越多。</p></article><article><img src="/img/map_zh.webp" alt="一个等你征服的世界" loading="lazy" width="1280" height="720"><h4>一个等你征服的世界</h4><p>在方块地图上行军。占下一个地方，同一层的其他路就永远断了。</p></article><article><img src="/img/rank_zh.webp" alt="融合，觉醒，崛起。" loading="lazy" width="1280" height="720"><h4>融合，觉醒，崛起。</h4><p>三个魔将融合成一个，觉醒隐藏职业，再给他们穿上装备。</p></article></div>
-      <h3>常见问题</h3>
-      <details><summary>AI 要联网或者登录账号吗？</summary><p>不用。AI 模型跟游戏一起安装，在你的电脑上离线运行。没有服务器、不用订阅，你打的字不会离开你的电脑。</p></details><details><summary>AI 具体负责什么？</summary><p>负责魔将和勇者说话：面试、讨价还价、魔将会议上的争吵、私下聊天。游戏制作中哪些地方用到了 AI，Steam 商店页写得清清楚楚。</p></details><details><summary>电脑配置要求？</summary><p>Windows 10/11 64 位。AI 模型要占几 GB 硬盘，有独立显卡跑得更顺。完整配置见 Steam 页面。</p></details><details><summary>有试玩版吗？</summary><p>有。免费试玩版就是完整的第一章。</p></details>
-      <p class="small">魔王崛起 · 独立设计师 Jestaz Yao 制作 · © 2026 · <a href="/blog/">开发日志</a></p>
-    </div>
+    <div class="world"><div class="rig">
+      <div class="book">
+        <button class="codex-x" data-act="codex-close" aria-label="Close">✕</button>
+        <nav class="book-tabs">
+          <h2 id="codex-h">魔典</h2>
+          <button class="btab on" data-tab="0"><img src="/ui/emblem_recruit_office.png" alt="">先讨价还价，再签血契。</button><button class="btab" data-tab="1"><img src="/ui/emblem_dungeon.png" alt="">有自己心思的魔将</button><button class="btab" data-tab="2"><img src="/ui/emblem_battle.png" alt="">有冲击力的自动战斗</button><button class="btab" data-tab="3"><img src="/ui/emblem_boss.png" alt="">记仇的首领</button><button class="btab" data-tab="4"><img src="/ui/emblem_war_room.png" alt="">一个等你征服的世界</button><button class="btab" data-tab="5"><img src="/ui/emblem_armory.png" alt="">融合，觉醒，崛起。</button><button class="btab" data-tab="faq"><img src="/ui/emblem_council.png" alt="">常见问题</button>
+        </nav>
+        <div class="book-pages">
+          <article class="bpage on" data-page="0"><figure class="bshot"><img src="/img/contract_zh.webp" alt="先讨价还价，再签血契。" loading="lazy" width="1280" height="720"></figure><h3>先讨价还价，再签血契。</h3><p>直接打字面试求职者。你说「两天后给你 40 灵魂」，他们会答应、加码，或者要你押点东西。谈妥了用鼠标亲笔签下契约。</p></article><article class="bpage" data-page="1"><figure class="bshot"><img src="/img/haggle_zh.webp" alt="有自己心思的魔将" loading="lazy" width="1280" height="720"></figure><h3>有自己心思的魔将</h3><p>求职者会在等级和过去上撒谎。工资给少了，他们会抱怨、偷东西，甚至走人。</p></article><article class="bpage" data-page="2"><figure class="bshot"><img src="/img/kill_zh.webp" alt="有冲击力的自动战斗" loading="lazy" width="1280" height="720"></figure><h3>有冲击力的自动战斗</h3><p>特写、慢动作、震碎屏幕的最后一击、三杀大字，每一章都有自己的战场。</p></article><article class="bpage" data-page="3"><figure class="bshot"><img src="/img/boss_zh.webp" alt="记仇的首领" loading="lazy" width="1280" height="720"></figure><h3>记仇的首领</h3><p>圣城派来了英雄。每个首领都会换阶段，难度越高见到的越多。</p></article><article class="bpage" data-page="4"><figure class="bshot"><img src="/img/map_zh.webp" alt="一个等你征服的世界" loading="lazy" width="1280" height="720"></figure><h3>一个等你征服的世界</h3><p>在方块地图上行军。占下一个地方，同一层的其他路就永远断了。</p></article><article class="bpage" data-page="5"><figure class="bshot"><img src="/img/rank_zh.webp" alt="融合，觉醒，崛起。" loading="lazy" width="1280" height="720"></figure><h3>融合，觉醒，崛起。</h3><p>三个魔将融合成一个，觉醒隐藏职业，再给他们穿上装备。</p></article><article class="bpage" data-page="faq"><h3>常见问题</h3><p class="intro">招兵买马，一条路一条路地征服这个方块世界。不过先得把人招进来：每个魔将都有自己的心思，会跟你讨价还价、藏着过去、会记仇，也记得你怎么待过他。这一切都由游戏里一个小小的 AI 模型驱动，就在你自己的电脑上跑。</p><div class="qa"><b>AI 要联网或者登录账号吗？</b><p>不用。AI 模型跟游戏一起安装，在你的电脑上离线运行。没有服务器、不用订阅，你打的字不会离开你的电脑。</p></div><div class="qa"><b>AI 具体负责什么？</b><p>负责魔将和勇者说话：面试、讨价还价、魔将会议上的争吵、私下聊天。游戏制作中哪些地方用到了 AI，Steam 商店页写得清清楚楚。</p></div><div class="qa"><b>电脑配置要求？</b><p>Windows 10/11 64 位。AI 模型要占几 GB 硬盘，有独立显卡跑得更顺。完整配置见 Steam 页面。</p></div><div class="qa"><b>有试玩版吗？</b><p>有。免费试玩版就是完整的第一章。</p></div><p class="small">魔王崛起 · 独立设计师 Jestaz Yao 制作 · © 2026</p></article>
+        </div>
+      </div>
+    </div></div>
   </div>
 </main>
 <script>window.DR = {"brand": "魔王城", "depth": "第 {n} 间 / 共 {t} 间", "prologue": "你的城堡成了废墟，大军几乎死光。一个贪婪的国王统治着这片土地，四处追杀最后的魔族。\n\n重整兵马，把属于魔王的东西夺回来。", "replies": [{"say": "三个？……行吧。四个，开饭我先吃。", "pop": "他还价了！", "shot": "", "bad": false}, {"say": "他……退休了。突然退的。咱们能聊聊工钱吗？", "pop": "当场戳穿！", "shot": "", "bad": true}, {"say": "他点了点头。一天五个灵魂，两天后给 40 个。就这么定了。", "pop": "满意度 +10", "shot": "haggle", "bad": false}]};</script>

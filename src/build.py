@@ -43,7 +43,7 @@ T = {
   bt_boss_p='The holy city sends its champions. Bosses come in phases, and the last one sits on a golden throne.', bt_boss='Face the boss',
   hr_k='Chamber V · The one who remembers', hr_h='She remembers every run.', hr_p='One hero carries her memory from run to run: how many times you\'ve met, who won, and how she feels about it.', hr_q='Lose to her once, and she will bring it up.',
   th_k='Chamber VI · The throne', th_h='Rise.', th_p='The free demo is the whole first chapter. No account, no internet needed.',
-  play_demo='Play the free demo', wishlist='Wishlist', wishlist_long='Wishlist on Steam', replay='Back to the gate',
+  play_demo='Play the free demo', wishlist='Wishlist', steam='View on Steam', wishlist_long='Wishlist on Steam', replay='Back to the gate',
   facts=['AI characters that run offline', 'No subscription', 'Windows', 'Made by one designer'],
   codex_h='Codex', faq_title='Questions',
   pitch='Build an army of demons and conquer a voxel world one road at a time. But first you have to hire them, and every demon has a mind of its own: they haggle over pay, hide their past, take offense, and remember how you treated them. All of it runs on a small AI model inside the game, on your PC.',
@@ -80,7 +80,7 @@ T = {
   bt_boss_p='圣城派来了他们的英雄。首领会换阶段，最后一个坐在黄金王座上。', bt_boss='迎战首领',
   hr_k='第五间 · 记得你的人', hr_h='她记得每一局。', hr_p='有一个勇者会把记忆带到下一局：你们见过几次、谁赢了、她心里怎么想。', hr_q='输给她一次，她会一直提。',
   th_k='第六间 · 王座', th_h='崛起吧。', th_p='免费试玩版就是完整的第一章。不用登录，不用联网。',
-  play_demo='免费试玩', wishlist='愿望单', wishlist_long='加入 Steam 愿望单', replay='回到城门',
+  play_demo='免费试玩', wishlist='愿望单', steam='去 Steam 看看', wishlist_long='加入 Steam 愿望单', replay='回到城门',
   facts=['离线运行的 AI 角色', '不用订阅', 'Windows', '一个设计师独立制作'],
   codex_h='魔典', faq_title='常见问题',
   pitch='招兵买马，一条路一条路地征服这个方块世界。不过先得把人招进来：每个魔将都有自己的心思，会跟你讨价还价、藏着过去、会记仇，也记得你怎么待过他。这一切都由游戏里一个小小的 AI 模型驱动，就在你自己的电脑上跑。',
@@ -139,7 +139,13 @@ def render(lang):
     t['facts'] = ''.join(f'<li>{esc(f)}</li>' for f in raw['facts'])
     t['path_nodes'] = ''.join(f'<button class="node" aria-label="{esc(raw["r_"+r])}"><img src="/ui/emblem_{EMBLEM[r]}.png" alt=""><span class="tip">{esc(raw["r_"+r])}</span></button>' for r in ROOMS)
     t['features'] = ''.join(f'<article><img src="/img/{img}.webp" alt="{esc(h)}" loading="lazy" width="1280" height="720"><h4>{esc(h)}</h4><p>{esc(p)}</p></article>' for img, h, p in FEATURES[lang])
-    t['faq'] = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQ[lang])
+    icons = ['recruit_office', 'dungeon', 'battle', 'boss', 'war_room', 'armory']
+    tabs = [f'<button class="btab{" on" if i == 0 else ""}" data-tab="{i}"><img src="/ui/emblem_{icons[i]}.png" alt="">{esc(h)}</button>' for i, (img, h, p) in enumerate(FEATURES[lang])]
+    tabs.append(f'<button class="btab" data-tab="faq"><img src="/ui/emblem_council.png" alt="">{esc(raw["faq_title"])}</button>')
+    t['codex_tabs'] = ''.join(tabs)
+    pages = [f'<article class="bpage{" on" if i == 0 else ""}" data-page="{i}"><figure class="bshot"><img src="/img/{img}.webp" alt="{esc(h)}" loading="lazy" width="1280" height="720"></figure><h3>{esc(h)}</h3><p>{esc(p)}</p></article>' for i, (img, h, p) in enumerate(FEATURES[lang])]
+    pages.append('<article class="bpage" data-page="faq"><h3>' + esc(raw['faq_title']) + '</h3><p class="intro">' + esc(raw['pitch']) + '</p>' + ''.join(f'<div class="qa"><b>{esc(q)}</b><p>{esc(a)}</p></div>' for q, a in FAQ[lang]) + '<p class="small">' + esc(raw['footer']) + '</p></article>')
+    t['codex_pages'] = ''.join(pages)
     t['i18n_json'] = json.dumps({'brand': raw['brand'], 'depth': raw['depth'], 'prologue': raw['pro_p'], 'replies': raw['replies']}, ensure_ascii=False).replace('</', '<\\/')
     t['ld'] = json.dumps({"@context": "https://schema.org", "@type": "VideoGame", "name": "Demon Rising", "alternateName": "魔王崛起",
                           "description": raw['desc'], "url": SITE + raw['path'], "image": SITE + "/img/og.jpg", "gamePlatform": "PC", "operatingSystem": "Windows",
