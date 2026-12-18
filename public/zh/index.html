@@ -2,89 +2,199 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>魔王崛起 Demon Rising — 魔将会顶嘴的 Roguelite（离线本地 AI）</title>
-<meta name="description" content="扮演魔王，招募会讨价还价、会撒谎、会签血契的魔将。对话由在你电脑上离线运行的 AI 驱动。方块风格自动战斗、融合、觉醒，还有一个记得你每一局的勇者。Steam 免费试玩。">
+<meta name="description" content="扮演魔王，招募会讨价还价、会撒谎、会签血契的魔将，对话由在你电脑上离线运行的 AI 驱动。方块风自动战斗、融合、首领战。Steam 免费试玩。">
 <link rel="canonical" href="https://demonrisinggame.com/zh/">
 <link rel="alternate" hreflang="en" href="https://demonrisinggame.com/">
-<link rel="alternate" hreflang="zh-Hans" href="https://demonrisinggame.com/zh/">
+<link rel="alternate" hreflang="zh" href="https://demonrisinggame.com/zh/">
 <link rel="alternate" hreflang="x-default" href="https://demonrisinggame.com/">
-<link rel="icon" href="/img/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="魔王崛起 Demon Rising — 魔将会顶嘴的 Roguelite（离线本地 AI）">
-<meta property="og:description" content="扮演魔王，招募会讨价还价、会撒谎、会签血契的魔将。对话由在你电脑上离线运行的 AI 驱动。方块风格自动战斗、融合、觉醒，还有一个记得你每一局的勇者。Steam 免费试玩。">
+<meta property="og:description" content="扮演魔王，招募会讨价还价、会撒谎、会签血契的魔将，对话由在你电脑上离线运行的 AI 驱动。方块风自动战斗、融合、首领战。Steam 免费试玩。">
 <meta property="og:image" content="https://demonrisinggame.com/img/og.jpg">
 <meta property="og:url" content="https://demonrisinggame.com/zh/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#12040c">
+<link rel="icon" href="/img/icon.png">
+<link rel="preload" href="/fonts/necro_romance_16px.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/heavy.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoGame","name":"Demon Rising","alternateName":"魔王崛起","url":"https://demonrisinggame.com/","description":"扮演魔王，招募会讨价还价、会撒谎、会签血契的魔将。对话由在你电脑上离线运行的 AI 驱动。方块风格自动战斗、融合、觉醒，还有一个记得你每一局的勇者。Steam 免费试玩。","genre":["Roguelite","Auto Battler","Strategy","RPG"],"gamePlatform":"PC","operatingSystem":"Windows","applicationCategory":"Game","author":{"@type":"Person","name":"Jestaz Yao"},"sameAs":["https://store.steampowered.com/app/4753210/"],"offers":{"@type":"Offer","url":"https://store.steampowered.com/app/4773470/","price":"0","priceCurrency":"USD","description":"Free demo"}}
-</script>
+<style>@font-face{font-family:"ArkZH";src:url(/fonts/ark_zh.woff2) format("woff2");font-display:swap}@font-face{font-family:"HeavyZH";src:url(/fonts/heavy_zh.woff2) format("woff2");font-display:swap}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Demon Rising", "alternateName": "魔王崛起", "description": "扮演魔王，招募会讨价还价、会撒谎、会签血契的魔将，对话由在你电脑上离线运行的 AI 驱动。方块风自动战斗、融合、首领战。Steam 免费试玩。", "url": "https://demonrisinggame.com/zh/", "image": "https://demonrisinggame.com/img/og.jpg", "gamePlatform": "PC", "operatingSystem": "Windows", "applicationCategory": "Game", "genre": ["Roguelite", "Auto battler", "Strategy"], "author": {"@type": "Person", "name": "Jestaz Yao"}, "offers": {"@type": "Offer", "url": "https://store.steampowered.com/app/4753210/", "availability": "https://schema.org/PreOrder"}}</script>
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="lang-zh">
-<header class="topbar">
-  <a class="brand" href="/zh/">魔王崛起</a>
-  <nav>
-    <a href="/zh/#features">特色</a>
-    <a href="/blog/">开发日志</a>
-    <a href="/" class="lang">English</a>
-    <a class="btn btn-small" href="https://store.steampowered.com/app/4753210/?utm_source=site&utm_medium=nav" rel="noopener">加入愿望单</a>
-  </nav>
-</header>
+<body class="journey lang-zh">
+<main id="stage" aria-live="polite">
+  <canvas id="castle" aria-hidden="true"></canvas>
 
-<section id="hero" class="hero">
-  <canvas id="hero-canvas" aria-hidden="true"></canvas>
-  <div class="hero-inner">
-    <h1 class="logo">魔王崛起<small>DEMON RISING</small></h1>
-    <p class="tagline">你是魔王。你的魔将，会顶嘴。</p>
-    <div class="ctas">
-      <a class="btn btn-blood" href="https://store.steampowered.com/app/4773470/?utm_source=site&utm_medium=hero" rel="noopener">免费试玩</a>
-      <a class="btn btn-gold" href="https://store.steampowered.com/app/4753210/?utm_source=site&utm_medium=hero" rel="noopener">在 Steam 加入愿望单</a>
+  <!-- 0 · GATE -->
+  <section class="scene gate is-on" id="gate" data-room="城门" data-emblem="castle_core">
+    <div class="gate-ui">
+      <h1 class="logo">Demon<br>Rising<span class="sr"> · 城堡已成废墟。你的魔将，会顶嘴。</span></h1>
+      <div class="logo-rule"></div>
+      <p class="tagline">城堡已成废墟。你的魔将，会顶嘴。</p>
+      <button class="gbtn gbtn-main" data-act="enter"><img src="/ui/btn_skull.png" alt="" class="gbtn-skull">进入魔王城</button>
+      <a class="gbtn gbtn-second" href="https://store.steampowered.com/app/4773470/?utm_source=site&utm_medium=gate" rel="noopener">Steam 免费试玩</a>
+      <div class="tiles">
+        <button class="tile" data-act="codex"><img src="/ui/emblem_council.png" alt="">魔典</button>
+        <a class="tile" href="/blog/"><img src="/ui/emblem_recruit_office.png" alt="">开发日志</a>
+        <a class="tile" href="/" hreflang="en"><img src="/ui/emblem_war_room.png" alt="">English</a>
+      </div>
+      <p class="hint">▸ 城里有 7 个房间 · 大概两分钟</p>
     </div>
-    <p class="hint">离线 AI · 不用联网、不用订阅 · Windows</p>
+  </section>
+
+  <!-- 1 · PROLOGUE -->
+  <section class="scene prologue" id="prologue" data-room="旧大厅" data-emblem="dungeon">
+    <img class="bg" src="/shots/story.webp" alt="" loading="lazy">
+    <div class="parchment">
+      <h2>魔王归来</h2>
+      <p class="type" data-type>你的城堡成了废墟，大军几乎死光。一个贪婪的国王统治着这片土地，四处追杀最后的魔族。
+
+重整兵马，把属于魔王的东西夺回来。</p>
+      <div class="row">
+        <button class="pbtn dark" data-go="recruit">跳过</button>
+        <button class="pbtn red" data-go="recruit">往里走</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · RECRUITMENT OFFICE -->
+  <section class="scene room" id="recruit" data-room="招聘所" data-emblem="recruit_office">
+    <img class="bg" src="/shots/recruit.webp" alt="" loading="lazy">
+    <figure class="shot"><img src="/shots/recruit.webp" alt="在招聘所面试魔将" loading="lazy" data-shot></figure>
+    <div class="slam" data-slam></div>
+    <aside class="panel">
+      <div class="kicker">第一间 · 招兵买马</div>
+      <h2>先讨价还价，再签血契。</h2>
+      <p>每个求职者都由 AI 来说话，这个 AI 离线跑在你自己的电脑上。游戏里你直接打字就行。他们会先开高价、藏着底价、在简历上撒谎。</p>
+      <div class="talk" data-step="talk">
+        <div class="who">赞恩·莫尔 · 战士 · SR</div>
+        <p class="line" data-line>“一天五个灵魂！等你看过我打架，就会觉得便宜！”</p>
+        <div class="turn">▸ 轮到你说话</div>
+        <div class="choices">
+          <button class="chip" data-choice="0">才二级就要五个？三个。</button>
+          <button class="chip" data-choice="1">简历上说你上一任主人战死了，真的吗？</button>
+          <button class="chip" data-choice="2">两天后给你 40 个灵魂。</button>
+        </div>
+      </div>
+      <div class="contract" data-step="contract" hidden>
+        <div class="paper">
+          <h3>契约</h3>
+          <p class="small">血之暴君 与 赞恩·莫尔</p>
+          <p>一天 5 灵魂 · 2 天后付 40 灵魂</p>
+          <p class="small">少发一天工资：忠诚 −5</p>
+          <canvas class="sig" width="400" height="120" data-sig aria-label="用鼠标或手指在这里签名"></canvas>
+          <p class="small center">用鼠标或手指在这里签名</p>
+        </div>
+        <div class="row"><button class="pbtn dark" data-act="clear">擦掉</button><button class="pbtn red" data-act="seal" disabled>盖血印</button></div>
+      </div>
+      <div class="after" data-step="after" hidden><p>违约的话，他会走人，整支队伍都不太信你了，下一个来应聘的还会先要押金。</p></div>
+      <button class="gbtn gbtn-act" data-act="hire" hidden><img src="/ui/emblem_recruit_office.png" alt="">录用 · 立约</button>
+    </aside>
+  </section>
+
+  <!-- 3 · SYNERGY SPIRE -->
+  <section class="scene room" id="spire" data-room="主塔" data-emblem="armory">
+    <img class="bg" src="/shots/fusing.webp" alt="" loading="lazy">
+    <figure class="shot"><img src="/shots/fusing.webp" alt="三个魔将融合成一个" loading="lazy" data-shot></figure>
+    <aside class="panel">
+      <div class="kicker">第二间 · 变强</div>
+      <h2>三合一。</h2>
+      <p>三个魔将融合成更强的一个，唤醒隐藏职业。给他们穿的装备，会真的穿在方块身上。</p>
+      <button class="gbtn gbtn-act" data-act="fuse"><img src="/ui/btn_eyes.png" alt="">融合</button>
+      <button class="gbtn gbtn-act" data-act="awaken" hidden><img src="/ui/emblem_castle_core.png" alt="">觉醒</button>
+    </aside>
+  </section>
+
+  <!-- 4 · THE LOOKOUT -->
+  <section class="scene room" id="lookout" data-room="瞭望台" data-emblem="war_room">
+    <img class="bg" src="/shots/map.webp" alt="" loading="lazy">
+    <figure class="shot"><img src="/shots/map.webp" alt="方块世界地图" loading="lazy" data-shot></figure>
+    <aside class="panel">
+      <div class="kicker">第三间 · 征服</div>
+      <h2>选一条路，别的路就没了。</h2>
+      <p>带着大军在方块世界里行军。打下一个地方，同一层的其他路就永远断了。打下来的，都是你的地盘。</p>
+      <button class="gbtn gbtn-act" data-act="march"><img src="/ui/emblem_war_room.png" alt="">行军</button>
+    </aside>
+    <div class="tiers" hidden>
+      <h3>11 个难度，11 个不一样的世界。</h3>
+      <p>难度越往上，世界变得越厉害：冬天、着火的村子、血月，还有更糟的。</p>
+      <div class="tier-row"><figure class="tier"><img src="/shots/tiers/a0.webp" alt="Difficulty A0" loading="lazy"><figcaption><b>A0</b> 原野</figcaption></figure><figure class="tier"><img src="/shots/tiers/a1.webp" alt="Difficulty A1" loading="lazy"><figcaption><b>A1</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a2.webp" alt="Difficulty A2" loading="lazy"><figcaption><b>A2</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a3.webp" alt="Difficulty A3" loading="lazy"><figcaption><b>A3</b> 冬天</figcaption></figure><figure class="tier"><img src="/shots/tiers/a4.webp" alt="Difficulty A4" loading="lazy"><figcaption><b>A4</b> 村子在烧</figcaption></figure><figure class="tier"><img src="/shots/tiers/a5.webp" alt="Difficulty A5" loading="lazy"><figcaption><b>A5</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a6.webp" alt="Difficulty A6" loading="lazy"><figcaption><b>A6</b> 血月</figcaption></figure><figure class="tier"><img src="/shots/tiers/a7.webp" alt="Difficulty A7" loading="lazy"><figcaption><b>A7</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a8.webp" alt="Difficulty A8" loading="lazy"><figcaption><b>A8</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a9.webp" alt="Difficulty A9" loading="lazy"><figcaption><b>A9</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a10.webp" alt="Difficulty A10" loading="lazy"><figcaption><b>A10</b> 崩塌</figcaption></figure></div>
+    </div>
+  </section>
+
+  <!-- 5 · BATTLEFIELD -->
+  <section class="scene room" id="battle" data-room="战场" data-emblem="battle">
+    <img class="bg" src="/shots/siege.webp" alt="" loading="lazy">
+    <figure class="shot"><img src="/shots/siege.webp" alt="守城战" loading="lazy" data-shot></figure>
+    <aside class="panel">
+      <div class="kicker">第四间 · 开打</div>
+      <h2>排好阵，看它炸开。</h2>
+      <p>自动战斗，有特写、慢动作、震碎屏幕的最后一击，还有三杀大字。每一章都有自己的战场。</p>
+      <button class="gbtn gbtn-act" data-act="battle"><img src="/ui/btn_swords.png" alt="">开战！</button>
+      <div data-step="boss" hidden>
+        <p>圣城派来了他们的英雄。首领会换阶段，最后一个坐在黄金王座上。</p>
+        <button class="gbtn gbtn-act" data-act="boss"><img src="/ui/emblem_boss.png" alt="">迎战首领</button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- 6 · THE FIRST HERO -->
+  <section class="scene room" id="hero" data-room="最初的勇者" data-emblem="council">
+    <img class="bg" src="/shots/firsthero.webp" alt="" loading="lazy">
+    <figure class="shot"><img src="/shots/firsthero.webp" alt="和最初的勇者交战" loading="lazy" data-shot></figure>
+    <aside class="panel">
+      <div class="kicker">第五间 · 记得你的人</div>
+      <h2>她记得每一局。</h2>
+      <p>有一个勇者会把记忆带到下一局：你们见过几次、谁赢了、她心里怎么想。</p>
+      <p class="quote">输给她一次，她会一直提。</p>
+    </aside>
+  </section>
+
+  <!-- 7 · THRONE -->
+  <section class="scene throne" id="throne" data-room="王座" data-emblem="castle_core">
+    <div class="throne-ui">
+      <div class="kicker">第六间 · 王座</div>
+      <h2 class="logo small">Demon Rising</h2>
+      <p class="rise">崛起吧。</p>
+      <p>免费试玩版就是完整的第一章。不用登录，不用联网。</p>
+      <a class="gbtn gbtn-main" href="https://store.steampowered.com/app/4773470/?utm_source=site&utm_medium=throne" rel="noopener"><img src="/ui/btn_skull.png" alt="" class="gbtn-skull">免费试玩</a>
+      <a class="gbtn gbtn-second" href="https://store.steampowered.com/app/4753210/?utm_source=site&utm_medium=throne" rel="noopener">加入 Steam 愿望单</a>
+      <ul class="facts"><li>离线运行的 AI 角色</li><li>不用订阅</li><li>Windows</li><li>一个设计师独立制作</li></ul>
+      <div class="row links"><button class="pbtn dark" data-go="gate">回到城门</button><button class="pbtn dark" data-act="codex">魔典</button><a class="pbtn dark" href="/blog/">开发日志</a></div>
+    </div>
+  </section>
+
+  <!-- HUD -->
+  <header class="hud">
+    <div class="plate"><img src="/ui/emblem_castle_core.png" alt="" data-hud-emblem><div><strong data-hud-room>城门</strong><small data-hud-depth>魔王城</small></div><button class="plate-back" data-act="back" hidden>返回</button></div>
+    <div class="hud-right">
+      <a class="mini" href="/" hreflang="en">English</a>
+      <a class="mini red" href="https://store.steampowered.com/app/4753210/?utm_source=site&utm_medium=hud" rel="noopener">愿望单</a>
+    </div>
+  </header>
+  <nav class="path" aria-label="魔王城的房间"><button class="node" aria-label="城门"><img src="/ui/emblem_castle_core.png" alt=""><span class="tip">城门</span></button><button class="node" aria-label="旧大厅"><img src="/ui/emblem_dungeon.png" alt=""><span class="tip">旧大厅</span></button><button class="node" aria-label="招聘所"><img src="/ui/emblem_recruit_office.png" alt=""><span class="tip">招聘所</span></button><button class="node" aria-label="主塔"><img src="/ui/emblem_armory.png" alt=""><span class="tip">主塔</span></button><button class="node" aria-label="瞭望台"><img src="/ui/emblem_war_room.png" alt=""><span class="tip">瞭望台</span></button><button class="node" aria-label="战场"><img src="/ui/emblem_battle.png" alt=""><span class="tip">战场</span></button><button class="node" aria-label="最初的勇者"><img src="/ui/emblem_council.png" alt=""><span class="tip">最初的勇者</span></button><button class="node" aria-label="王座"><img src="/ui/emblem_castle_core.png" alt=""><span class="tip">王座</span></button></nav>
+  <button class="next" data-act="next" hidden>继续深入 ▸</button>
+  <div class="wipe" aria-hidden="true"></div>
+  <div class="flash" aria-hidden="true"></div>
+
+  <!-- CODEX -->
+  <div class="codex" role="dialog" aria-modal="true" aria-labelledby="codex-h" hidden>
+    <div class="codex-in">
+      <button class="codex-x" data-act="codex-close" aria-label="Close">✕</button>
+      <h2 id="codex-h">魔典</h2>
+      <p>招兵买马，一条路一条路地征服这个方块世界。不过先得把人招进来：每个魔将都有自己的心思，会跟你讨价还价、藏着过去、会记仇，也记得你怎么待过他。这一切都由游戏里一个小小的 AI 模型驱动，就在你自己的电脑上跑。</p>
+      <div class="cfeat"><article><img src="/img/contract_zh.webp" alt="先讨价还价，再签血契。" loading="lazy" width="1280" height="720"><h4>先讨价还价，再签血契。</h4><p>直接打字面试求职者。你说「两天后给你 40 灵魂」，他们会答应、加码，或者要你押点东西。谈妥了用鼠标亲笔签下契约。</p></article><article><img src="/img/haggle_zh.webp" alt="有自己心思的魔将" loading="lazy" width="1280" height="720"><h4>有自己心思的魔将</h4><p>求职者会在等级和过去上撒谎。工资给少了，他们会抱怨、偷东西，甚至走人。</p></article><article><img src="/img/kill_zh.webp" alt="有冲击力的自动战斗" loading="lazy" width="1280" height="720"><h4>有冲击力的自动战斗</h4><p>特写、慢动作、震碎屏幕的最后一击、三杀大字，每一章都有自己的战场。</p></article><article><img src="/img/boss_zh.webp" alt="记仇的首领" loading="lazy" width="1280" height="720"><h4>记仇的首领</h4><p>圣城派来了英雄。每个首领都会换阶段，难度越高见到的越多。</p></article><article><img src="/img/map_zh.webp" alt="一个等你征服的世界" loading="lazy" width="1280" height="720"><h4>一个等你征服的世界</h4><p>在方块地图上行军。占下一个地方，同一层的其他路就永远断了。</p></article><article><img src="/img/rank_zh.webp" alt="融合，觉醒，崛起。" loading="lazy" width="1280" height="720"><h4>融合，觉醒，崛起。</h4><p>三个魔将融合成一个，觉醒隐藏职业，再给他们穿上装备。</p></article></div>
+      <h3>常见问题</h3>
+      <details><summary>AI 要联网或者登录账号吗？</summary><p>不用。AI 模型跟游戏一起安装，在你的电脑上离线运行。没有服务器、不用订阅，你打的字不会离开你的电脑。</p></details><details><summary>AI 具体负责什么？</summary><p>负责魔将和勇者说话：面试、讨价还价、魔将会议上的争吵、私下聊天。游戏制作中哪些地方用到了 AI，Steam 商店页写得清清楚楚。</p></details><details><summary>电脑配置要求？</summary><p>Windows 10/11 64 位。AI 模型要占几 GB 硬盘，有独立显卡跑得更顺。完整配置见 Steam 页面。</p></details><details><summary>有试玩版吗？</summary><p>有。免费试玩版就是完整的第一章。</p></details>
+      <p class="small">魔王崛起 · 独立设计师 Jestaz Yao 制作 · © 2026 · <a href="/blog/">开发日志</a></p>
+    </div>
   </div>
-  <div class="scroll-cue" aria-hidden="true">▼</div>
-</section>
-
-<section class="pitch">
-  <p>招兵买马，一条路一条路地征服这个方块世界，看战斗在屏幕上炸开。不过先得把人招进来：每个魔将都有自己的心思，会跟你讨价还价、藏着自己的过去、会记仇，也记得你怎么待过他。这一切都由游戏里一个小小的 AI 模型驱动，就在你自己的电脑上跑。</p>
-</section>
-
-<section id="features" class="features">
-<article class="feature"><div class="shot"><img src="/img/contract_zh.webp" alt="先讨价还价，再签血契。" loading="lazy" width="1280" height="720"></div><div><div class="kicker">本地 AI 对话</div><h3>先讨价还价，再签血契。</h3><p>直接打字面试求职者。他们先开高价，底价藏着不说。你说「两天后给你 40 灵魂」，他们会答应、加码，或者要你押点东西。谈妥了用鼠标亲笔签下契约，违约后果自负。</p></div></article>
-<article class="feature"><div class="shot"><img src="/img/haggle_zh.webp" alt="每个魔将都记仇。" loading="lazy" width="1280" height="720"></div><div><div class="kicker">有自己心思的魔将</div><h3>每个魔将都记仇。</h3><p>求职者会在等级和过去上撒谎，当场戳穿，或者等第一仗打完再付出代价。工资给少了，他们会抱怨、偷东西，甚至走人。</p></div></article>
-<article class="feature"><div class="shot"><img src="/img/kill_zh.webp" alt="看它炸开。" loading="lazy" width="1280" height="720"></div><div><div class="kicker">有冲击力的自动战斗</div><h3>看它炸开。</h3><p>排好阵型让他们去打。特写、慢动作、屏幕碎裂的最后一击、三杀大字，每一章、每个首领都有自己的战场。</p></div></article>
-<article class="feature"><div class="shot"><img src="/img/boss_zh.webp" alt="勇者找上门来了。" loading="lazy" width="1280" height="720"></div><div><div class="kicker">记仇的首领</div><h3>勇者找上门来了。</h3><p>圣城派来了英雄，神圣的合唱响起，意味着危险。每个首领都有阶段变化，难度越往上，你见到的越多。</p></div></article>
-<article class="feature"><div class="shot"><img src="/img/map_zh.webp" alt="一条路一条路地打。" loading="lazy" width="1280" height="720"></div><div><div class="kicker">一个等你征服的世界</div><h3>一条路一条路地打。</h3><p>带着大军在方块地图上行军。占下一个地方，同一层的其他路就永远断了。打下来的地方，都会变成你的领地。</p></div></article>
-<article class="feature"><div class="shot"><img src="/img/rank_zh.webp" alt="三合一。" loading="lazy" width="1280" height="720"></div><div><div class="kicker">融合，觉醒，崛起。</div><h3>三合一。</h3><p>把三个魔将融合成更强的一个，觉醒隐藏职业，给他们穿上装备，盔甲会真的穿在方块身上。</p></div></article>
-</section>
-
-<section class="gallery">
-  <h2>游戏截图</h2>
-  <div class="grid"><div class="shot"><img src="/img/battle.webp" alt="Demon Rising screenshot" loading="lazy" width="1280" height="720"></div><div class="shot"><img src="/img/firsthero_zh.webp" alt="Demon Rising screenshot" loading="lazy" width="1280" height="720"></div><div class="shot"><img src="/img/map_zh.webp" alt="Demon Rising screenshot" loading="lazy" width="1280" height="720"></div><div class="shot"><img src="/img/contract_zh.webp" alt="Demon Rising screenshot" loading="lazy" width="1280" height="720"></div><div class="shot"><img src="/img/kill_zh.webp" alt="Demon Rising screenshot" loading="lazy" width="1280" height="720"></div><div class="shot"><img src="/img/rank_zh.webp" alt="Demon Rising screenshot" loading="lazy" width="1280" height="720"></div></div>
-</section>
-
-<section class="faq">
-  <h2>常见问题</h2>
-  <details><summary>AI 要联网或者登录账号吗？</summary><p>不用。AI 模型跟游戏一起安装，在你的电脑上离线运行。没有服务器、不用订阅，你打的字不会离开你的电脑。</p></details><details><summary>AI 具体负责什么？</summary><p>负责魔将和勇者说话：面试、讨价还价、魔将会议上的争吵、私下聊天。游戏制作中哪些地方用到了 AI，Steam 商店页写得清清楚楚。</p></details><details><summary>电脑配置要求？</summary><p>Windows 10/11 64 位。AI 模型要占几 GB 硬盘，有独立显卡跑得更顺。完整配置见 Steam 页面。</p></details><details><summary>有试玩版吗？</summary><p>有。免费试玩版就是完整的第一章。</p></details>
-</section>
-
-<section class="final-cta">
-  <h2>崛起吧。试玩免费。</h2>
-  <div class="ctas">
-    <a class="btn btn-blood" href="https://store.steampowered.com/app/4773470/?utm_source=site&utm_medium=footer" rel="noopener">免费试玩</a>
-    <a class="btn btn-gold" href="https://store.steampowered.com/app/4753210/?utm_source=site&utm_medium=footer" rel="noopener">在 Steam 加入愿望单</a>
-  </div>
-</section>
-
-<footer class="foot">
-  <p>魔王崛起 · 独立设计师 Jestaz Yao 制作 · © 2026</p>
-  <p><a href="/blog/">开发日志</a> · <a href="/">English</a> · <a href="https://store.steampowered.com/app/4753210/" rel="noopener">Steam</a></p>
-</footer>
-
-<script type="module" src="/hero.js"></script>
+</main>
+<script>window.DR = {"brand": "魔王城", "depth": "第 {n} 间 / 共 {t} 间", "prologue": "你的城堡成了废墟，大军几乎死光。一个贪婪的国王统治着这片土地，四处追杀最后的魔族。\n\n重整兵马，把属于魔王的东西夺回来。", "replies": [{"say": "三个？……行吧。四个，开饭我先吃。", "pop": "他还价了！", "shot": "", "bad": false}, {"say": "他……退休了。突然退的。咱们能聊聊工钱吗？", "pop": "当场戳穿！", "shot": "", "bad": true}, {"say": "他点了点头。一天五个灵魂，两天后给 40 个。就这么定了。", "pop": "满意度 +10", "shot": "haggle", "bad": false}]};</script>
+<script type="module" src="/castle.js"></script>
+<script src="/journey.js" defer></script>
 </body>
 </html>

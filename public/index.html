@@ -2,89 +2,199 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demon Rising — a roguelite where your demons talk back (offline AI)</title>
-<meta name="description" content="Rule as the Demon Lord. Hire demons who negotiate, lie and sign blood contracts, powered by AI that runs offline on your PC. Voxel auto-battles, fusion, awakening and a hero who remembers every run. Free demo on Steam.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demon Rising — the roguelite where your demons talk back (offline AI)</title>
+<meta name="description" content="Rule as the Demon Lord. Hire demons who haggle, lie and sign blood contracts, voiced by an AI that runs offline on your PC. Voxel auto-battles, fusion, bosses. Free demo on Steam.">
 <link rel="canonical" href="https://demonrisinggame.com/">
 <link rel="alternate" hreflang="en" href="https://demonrisinggame.com/">
-<link rel="alternate" hreflang="zh-Hans" href="https://demonrisinggame.com/zh/">
+<link rel="alternate" hreflang="zh" href="https://demonrisinggame.com/zh/">
 <link rel="alternate" hreflang="x-default" href="https://demonrisinggame.com/">
-<link rel="icon" href="/img/icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Demon Rising — a roguelite where your demons talk back (offline AI)">
-<meta property="og:description" content="Rule as the Demon Lord. Hire demons who negotiate, lie and sign blood contracts, powered by AI that runs offline on your PC. Voxel auto-battles, fusion, awakening and a hero who remembers every run. Free demo on Steam.">
+<meta property="og:title" content="Demon Rising — the roguelite where your demons talk back (offline AI)">
+<meta property="og:description" content="Rule as the Demon Lord. Hire demons who haggle, lie and sign blood contracts, voiced by an AI that runs offline on your PC. Voxel auto-battles, fusion, bosses. Free demo on Steam.">
 <meta property="og:image" content="https://demonrisinggame.com/img/og.jpg">
 <meta property="og:url" content="https://demonrisinggame.com/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#12040c">
+<link rel="icon" href="/img/icon.png">
+<link rel="preload" href="/fonts/necro_romance_16px.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/heavy.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoGame","name":"Demon Rising","alternateName":"魔王崛起","url":"https://demonrisinggame.com/","description":"Rule as the Demon Lord. Hire demons who negotiate, lie and sign blood contracts, powered by AI that runs offline on your PC. Voxel auto-battles, fusion, awakening and a hero who remembers every run. Free demo on Steam.","genre":["Roguelite","Auto Battler","Strategy","RPG"],"gamePlatform":"PC","operatingSystem":"Windows","applicationCategory":"Game","author":{"@type":"Person","name":"Jestaz Yao"},"sameAs":["https://store.steampowered.com/app/4753210/"],"offers":{"@type":"Offer","url":"https://store.steampowered.com/app/4773470/","price":"0","priceCurrency":"USD","description":"Free demo"}}
-</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Demon Rising", "alternateName": "魔王崛起", "description": "Rule as the Demon Lord. Hire demons who haggle, lie and sign blood contracts, voiced by an AI that runs offline on your PC. Voxel auto-battles, fusion, bosses. Free demo on Steam.", "url": "https://demonrisinggame.com/", "image": "https://demonrisinggame.com/img/og.jpg", "gamePlatform": "PC", "operatingSystem": "Windows", "applicationCategory": "Game", "genre": ["Roguelite", "Auto battler", "Strategy"], "author": {"@type": "Person", "name": "Jestaz Yao"}, "offers": {"@type": "Offer", "url": "https://store.steampowered.com/app/4753210/", "availability": "https://schema.org/PreOrder"}}</script>
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="lang-en">
-<header class="topbar">
-  <a class="brand" href="/">DEMON RISING</a>
-  <nav>
-    <a href="/#features">Features</a>
-    <a href="/blog/">Devlog</a>
-    <a href="/zh/" class="lang">中文</a>
-    <a class="btn btn-small" href="https://store.steampowered.com/app/4753210/?utm_source=site&utm_medium=nav" rel="noopener">Wishlist</a>
-  </nav>
-</header>
+<body class="journey lang-en">
+<main id="stage" aria-live="polite">
+  <canvas id="castle" aria-hidden="true"></canvas>
 
-<section id="hero" class="hero">
-  <canvas id="hero-canvas" aria-hidden="true"></canvas>
-  <div class="hero-inner">
-    <h1 class="logo">DEMON<br>RISING</h1>
-    <p class="tagline">You are the Demon Lord. Your demons talk back.</p>
-    <div class="ctas">
-      <a class="btn btn-blood" href="https://store.steampowered.com/app/4773470/?utm_source=site&utm_medium=hero" rel="noopener">Play the free demo</a>
-      <a class="btn btn-gold" href="https://store.steampowered.com/app/4753210/?utm_source=site&utm_medium=hero" rel="noopener">Wishlist on Steam</a>
+  <!-- 0 · GATE -->
+  <section class="scene gate is-on" id="gate" data-room="Castle Gate" data-emblem="castle_core">
+    <div class="gate-ui">
+      <h1 class="logo">Demon<br>Rising<span class="sr"> · Your castle lies in ruin. Your demons talk back.</span></h1>
+      <div class="logo-rule"></div>
+      <p class="tagline">Your castle lies in ruin. Your demons talk back.</p>
+      <button class="gbtn gbtn-main" data-act="enter"><img src="/ui/btn_skull.png" alt="" class="gbtn-skull">Enter the castle</button>
+      <a class="gbtn gbtn-second" href="https://store.steampowered.com/app/4773470/?utm_source=site&utm_medium=gate" rel="noopener">Free demo on Steam</a>
+      <div class="tiles">
+        <button class="tile" data-act="codex"><img src="/ui/emblem_council.png" alt="">Codex</button>
+        <a class="tile" href="/blog/"><img src="/ui/emblem_recruit_office.png" alt="">Devlog</a>
+        <a class="tile" href="/zh/" hreflang="zh"><img src="/ui/emblem_war_room.png" alt="">中文</a>
+      </div>
+      <p class="hint">▸ 7 chambers inside · about two minutes</p>
     </div>
-    <p class="hint">Offline AI · no internet, no subscription · Windows</p>
+  </section>
+
+  <!-- 1 · PROLOGUE -->
+  <section class="scene prologue" id="prologue" data-room="The Old Hall" data-emblem="dungeon">
+    <img class="bg" src="/shots/story.webp" alt="" loading="lazy">
+    <div class="parchment">
+      <h2>The Demon Lord Returns</h2>
+      <p class="type" data-type>Your castle lies in ruin, your armies all but gone. A greedy king rules the land, hunting down the last demons.
+
+Rebuild your forces. Take back what belongs to the Demon Lord.</p>
+      <div class="row">
+        <button class="pbtn dark" data-go="recruit">Skip</button>
+        <button class="pbtn red" data-go="recruit">Descend</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · RECRUITMENT OFFICE -->
+  <section class="scene room" id="recruit" data-room="Recruitment Office" data-emblem="recruit_office">
+    <img class="bg" src="/shots/recruit.webp" alt="" loading="lazy">
+    <figure class="shot"><img src="/shots/recruit.webp" alt="Interviewing a demon recruit in the Recruitment Office" loading="lazy" data-shot></figure>
+    <div class="slam" data-slam></div>
+    <aside class="panel">
+      <div class="kicker">Chamber I · Hire your army</div>
+      <h2>Haggle. Then sign in blood.</h2>
+      <p>Every recruit is voiced by an AI that runs offline, on your own PC. In the game you just type. They open high, hide their real price, and lie on their résumé.</p>
+      <div class="talk" data-step="talk">
+        <div class="who">Zane Morr · Warrior · SR</div>
+        <p class="line" data-line>“5 souls a day! Once you see me fight, you&#x27;ll call it cheap!”</p>
+        <div class="turn">▸ Your turn to speak</div>
+        <div class="choices">
+          <button class="chip" data-choice="0">Level 2 and you want 5? Try 3.</button>
+          <button class="chip" data-choice="1">Your résumé says your old master died. Did he, though?</button>
+          <button class="chip" data-choice="2">I&#x27;ll pay you 40 souls in two days.</button>
+        </div>
+      </div>
+      <div class="contract" data-step="contract" hidden>
+        <div class="paper">
+          <h3>Contract</h3>
+          <p class="small">Between the Blood Tyrant and Zane Morr</p>
+          <p>5 souls a day · 40 souls in 2 days</p>
+          <p class="small">If a daily wage is missed: Loyalty −5</p>
+          <canvas class="sig" width="400" height="120" data-sig aria-label="Sign here with your mouse or finger"></canvas>
+          <p class="small center">Sign here with your mouse or finger</p>
+        </div>
+        <div class="row"><button class="pbtn dark" data-act="clear">Clear</button><button class="pbtn red" data-act="seal" disabled>Seal it</button></div>
+      </div>
+      <div class="after" data-step="after" hidden><p>Break the contract and they walk. Your army trusts you less, and the next recruits ask for a deposit first.</p></div>
+      <button class="gbtn gbtn-act" data-act="hire" hidden><img src="/ui/emblem_recruit_office.png" alt="">Hire · Contract</button>
+    </aside>
+  </section>
+
+  <!-- 3 · SYNERGY SPIRE -->
+  <section class="scene room" id="spire" data-room="Synergy Spire" data-emblem="armory">
+    <img class="bg" src="/shots/fusing.webp" alt="" loading="lazy">
+    <figure class="shot"><img src="/shots/fusing.webp" alt="Three demons fusing into one" loading="lazy" data-shot></figure>
+    <aside class="panel">
+      <div class="kicker">Chamber II · Make them stronger</div>
+      <h2>Three become one.</h2>
+      <p>Fuse three demons into a stronger one. Wake their hidden classes. The gear you give them shows up on their blocky bodies.</p>
+      <button class="gbtn gbtn-act" data-act="fuse"><img src="/ui/btn_eyes.png" alt="">Fuse</button>
+      <button class="gbtn gbtn-act" data-act="awaken" hidden><img src="/ui/emblem_castle_core.png" alt="">Awaken</button>
+    </aside>
+  </section>
+
+  <!-- 4 · THE LOOKOUT -->
+  <section class="scene room" id="lookout" data-room="The Lookout" data-emblem="war_room">
+    <img class="bg" src="/shots/map.webp" alt="" loading="lazy">
+    <figure class="shot"><img src="/shots/map.webp" alt="The voxel world map" loading="lazy" data-shot></figure>
+    <aside class="panel">
+      <div class="kicker">Chamber III · Conquer</div>
+      <h2>Take one road. Lose the rest.</h2>
+      <p>March your army across a voxel world. Take a place and every other road on that tier is gone for good. What you conquer becomes your land.</p>
+      <button class="gbtn gbtn-act" data-act="march"><img src="/ui/emblem_war_room.png" alt="">March</button>
+    </aside>
+    <div class="tiers" hidden>
+      <h3>11 difficulties. 11 different worlds.</h3>
+      <p>Climb the ladder and the land changes: winter, villages on fire, a blood moon, and worse.</p>
+      <div class="tier-row"><figure class="tier"><img src="/shots/tiers/a0.webp" alt="Difficulty A0" loading="lazy"><figcaption><b>A0</b> Plains</figcaption></figure><figure class="tier"><img src="/shots/tiers/a1.webp" alt="Difficulty A1" loading="lazy"><figcaption><b>A1</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a2.webp" alt="Difficulty A2" loading="lazy"><figcaption><b>A2</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a3.webp" alt="Difficulty A3" loading="lazy"><figcaption><b>A3</b> Winter</figcaption></figure><figure class="tier"><img src="/shots/tiers/a4.webp" alt="Difficulty A4" loading="lazy"><figcaption><b>A4</b> Burning</figcaption></figure><figure class="tier"><img src="/shots/tiers/a5.webp" alt="Difficulty A5" loading="lazy"><figcaption><b>A5</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a6.webp" alt="Difficulty A6" loading="lazy"><figcaption><b>A6</b> Blood moon</figcaption></figure><figure class="tier"><img src="/shots/tiers/a7.webp" alt="Difficulty A7" loading="lazy"><figcaption><b>A7</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a8.webp" alt="Difficulty A8" loading="lazy"><figcaption><b>A8</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a9.webp" alt="Difficulty A9" loading="lazy"><figcaption><b>A9</b> </figcaption></figure><figure class="tier"><img src="/shots/tiers/a10.webp" alt="Difficulty A10" loading="lazy"><figcaption><b>A10</b> Collapse</figcaption></figure></div>
+    </div>
+  </section>
+
+  <!-- 5 · BATTLEFIELD -->
+  <section class="scene room" id="battle" data-room="Battlefield" data-emblem="battle">
+    <img class="bg" src="/shots/siege.webp" alt="" loading="lazy">
+    <figure class="shot"><img src="/shots/siege.webp" alt="A siege battle in Demon Rising" loading="lazy" data-shot></figure>
+    <aside class="panel">
+      <div class="kicker">Chamber IV · Fight</div>
+      <h2>Set the line. Watch it explode.</h2>
+      <p>Auto-battles with close-ups, slow motion, screen-shattering finishers and TRIPLE KILLs. Every chapter has its own battlefield.</p>
+      <button class="gbtn gbtn-act" data-act="battle"><img src="/ui/btn_swords.png" alt="">Battle!</button>
+      <div data-step="boss" hidden>
+        <p>The holy city sends its champions. Bosses come in phases, and the last one sits on a golden throne.</p>
+        <button class="gbtn gbtn-act" data-act="boss"><img src="/ui/emblem_boss.png" alt="">Face the boss</button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- 6 · THE FIRST HERO -->
+  <section class="scene room" id="hero" data-room="The First Hero" data-emblem="council">
+    <img class="bg" src="/shots/firsthero.webp" alt="" loading="lazy">
+    <figure class="shot"><img src="/shots/firsthero.webp" alt="Fighting the First Hero" loading="lazy" data-shot></figure>
+    <aside class="panel">
+      <div class="kicker">Chamber V · The one who remembers</div>
+      <h2>She remembers every run.</h2>
+      <p>One hero carries her memory from run to run: how many times you&#x27;ve met, who won, and how she feels about it.</p>
+      <p class="quote">Lose to her once, and she will bring it up.</p>
+    </aside>
+  </section>
+
+  <!-- 7 · THRONE -->
+  <section class="scene throne" id="throne" data-room="Throne" data-emblem="castle_core">
+    <div class="throne-ui">
+      <div class="kicker">Chamber VI · The throne</div>
+      <h2 class="logo small">Demon Rising</h2>
+      <p class="rise">Rise.</p>
+      <p>The free demo is the whole first chapter. No account, no internet needed.</p>
+      <a class="gbtn gbtn-main" href="https://store.steampowered.com/app/4773470/?utm_source=site&utm_medium=throne" rel="noopener"><img src="/ui/btn_skull.png" alt="" class="gbtn-skull">Play the free demo</a>
+      <a class="gbtn gbtn-second" href="https://store.steampowered.com/app/4753210/?utm_source=site&utm_medium=throne" rel="noopener">Wishlist on Steam</a>
+      <ul class="facts"><li>AI characters that run offline</li><li>No subscription</li><li>Windows</li><li>Made by one designer</li></ul>
+      <div class="row links"><button class="pbtn dark" data-go="gate">Back to the gate</button><button class="pbtn dark" data-act="codex">Codex</button><a class="pbtn dark" href="/blog/">Devlog</a></div>
+    </div>
+  </section>
+
+  <!-- HUD -->
+  <header class="hud">
+    <div class="plate"><img src="/ui/emblem_castle_core.png" alt="" data-hud-emblem><div><strong data-hud-room>Castle Gate</strong><small data-hud-depth>Demon Castle</small></div><button class="plate-back" data-act="back" hidden>Back</button></div>
+    <div class="hud-right">
+      <a class="mini" href="/zh/" hreflang="zh">中文</a>
+      <a class="mini red" href="https://store.steampowered.com/app/4753210/?utm_source=site&utm_medium=hud" rel="noopener">Wishlist</a>
+    </div>
+  </header>
+  <nav class="path" aria-label="Chambers of the castle"><button class="node" aria-label="Castle Gate"><img src="/ui/emblem_castle_core.png" alt=""><span class="tip">Castle Gate</span></button><button class="node" aria-label="The Old Hall"><img src="/ui/emblem_dungeon.png" alt=""><span class="tip">The Old Hall</span></button><button class="node" aria-label="Recruitment Office"><img src="/ui/emblem_recruit_office.png" alt=""><span class="tip">Recruitment Office</span></button><button class="node" aria-label="Synergy Spire"><img src="/ui/emblem_armory.png" alt=""><span class="tip">Synergy Spire</span></button><button class="node" aria-label="The Lookout"><img src="/ui/emblem_war_room.png" alt=""><span class="tip">The Lookout</span></button><button class="node" aria-label="Battlefield"><img src="/ui/emblem_battle.png" alt=""><span class="tip">Battlefield</span></button><button class="node" aria-label="The First Hero"><img src="/ui/emblem_council.png" alt=""><span class="tip">The First Hero</span></button><button class="node" aria-label="Throne"><img src="/ui/emblem_castle_core.png" alt=""><span class="tip">Throne</span></button></nav>
+  <button class="next" data-act="next" hidden>Deeper ▸</button>
+  <div class="wipe" aria-hidden="true"></div>
+  <div class="flash" aria-hidden="true"></div>
+
+  <!-- CODEX -->
+  <div class="codex" role="dialog" aria-modal="true" aria-labelledby="codex-h" hidden>
+    <div class="codex-in">
+      <button class="codex-x" data-act="codex-close" aria-label="Close">✕</button>
+      <h2 id="codex-h">Codex</h2>
+      <p>Build an army of demons and conquer a voxel world one road at a time. But first you have to hire them, and every demon has a mind of its own: they haggle over pay, hide their past, take offense, and remember how you treated them. All of it runs on a small AI model inside the game, on your PC.</p>
+      <div class="cfeat"><article><img src="/img/contract_en.webp" alt="Haggle. Then sign in blood." loading="lazy" width="1280" height="720"><h4>Haggle. Then sign in blood.</h4><p>Interview recruits by just typing. Offer &quot;40 souls in two days&quot; and they take it, push back or ask for collateral. Then sign the contract with your own mouse.</p></article><article><img src="/img/haggle_en.webp" alt="Demons with minds of their own" loading="lazy" width="1280" height="720"><h4>Demons with minds of their own</h4><p>Applicants lie about their level and their past. Underpay your army and they grumble, steal, or walk.</p></article><article><img src="/img/kill_en.webp" alt="Auto-battles that hit hard" loading="lazy" width="1280" height="720"><h4>Auto-battles that hit hard</h4><p>Close-ups, slow motion, screen-shattering finishers and TRIPLE KILLs, on a different battlefield for every chapter.</p></article><article><img src="/img/boss_en.webp" alt="Bosses with a grudge" loading="lazy" width="1280" height="720"><h4>Bosses with a grudge</h4><p>The holy city sends its champions. Every boss has phases; the higher the difficulty, the more you meet.</p></article><article><img src="/img/map_en.webp" alt="A world to conquer" loading="lazy" width="1280" height="720"><h4>A world to conquer</h4><p>March across a voxel map. Take a place and the other roads on that tier are gone for good.</p></article><article><img src="/img/rank_en.webp" alt="Fuse. Awaken. Rise." loading="lazy" width="1280" height="720"><h4>Fuse. Awaken. Rise.</h4><p>Fuse three demons into one, awaken hidden classes, and gear them up.</p></article></div>
+      <h3>Questions</h3>
+      <details><summary>Does the AI need internet or an account?</summary><p>No. The AI model ships with the game and runs offline on your PC. No servers, no subscription, nothing you type leaves your computer.</p></details><details><summary>What does the AI actually do?</summary><p>It voices your demons and the heroes you meet: interviews, haggling, council arguments and private talks. The Steam store page lists exactly where AI was used in making the game.</p></details><details><summary>What are the system requirements?</summary><p>Windows 10/11 64-bit. The AI model needs a few GB of disk space and runs best with a dedicated GPU. Full requirements are on the Steam page.</p></details><details><summary>Is there a demo?</summary><p>Yes. The free demo is the whole first chapter.</p></details>
+      <p class="small">Demon Rising · made by one designer, Jestaz Yao · © 2026 · <a href="/blog/">Devlog</a></p>
+    </div>
   </div>
-  <div class="scroll-cue" aria-hidden="true">▼</div>
-</section>
-
-<section class="pitch">
-  <p>Build an army of demons, conquer a voxel world one road at a time, and watch the fights explode on screen. But first you have to hire them, and every demon has a mind of its own: they haggle over pay, hide their past, take offense, and remember how you treated them. All of it runs on a small AI model inside the game, right on your PC.</p>
-</section>
-
-<section id="features" class="features">
-<article class="feature"><div class="shot"><img src="/img/contract_en.webp" alt="Haggle. Then sign in blood." loading="lazy" width="1280" height="720"></div><div><div class="kicker">Local AI dialogue</div><h3>Haggle. Then sign in blood.</h3><p>Interview recruits by just typing. They open high and hide their price. Offer "40 souls in two days" and they will take it, push back or ask for collateral. Then you sign the contract with your own mouse, and break it at your peril.</p></div></article>
-<article class="feature"><div class="shot"><img src="/img/haggle_en.webp" alt="Every demon remembers." loading="lazy" width="1280" height="720"></div><div><div class="kicker">Demons with minds of their own</div><h3>Every demon remembers.</h3><p>Applicants lie about their level and their past. Catch them out or pay for it after the first battle. Underpay your army and they grumble, steal, or walk.</p></div></article>
-<article class="feature"><div class="shot"><img src="/img/kill_en.webp" alt="Watch it explode." loading="lazy" width="1280" height="720"></div><div><div class="kicker">Auto-battles that hit hard</div><h3>Watch it explode.</h3><p>Set your formation and let them fight. Close-ups, slow motion, screen-shattering finishers and TRIPLE KILLs, across a different battlefield for every chapter and boss.</p></div></article>
-<article class="feature"><div class="shot"><img src="/img/boss_en.webp" alt="Heroes come for you." loading="lazy" width="1280" height="720"></div><div><div class="kicker">Bosses with a grudge</div><h3>Heroes come for you.</h3><p>The holy city sends its champions, and holy choirs mean danger. Every boss has phases, and the higher you climb the difficulty ladder, the more of them you will see.</p></div></article>
-<article class="feature"><div class="shot"><img src="/img/map_en.webp" alt="One road at a time." loading="lazy" width="1280" height="720"></div><div><div class="kicker">A world to conquer</div><h3>One road at a time.</h3><p>March your army across a voxel map. Take a place and every other road on that tier is gone for good. What you conquer turns to your land.</p></div></article>
-<article class="feature"><div class="shot"><img src="/img/rank_en.webp" alt="Three become one." loading="lazy" width="1280" height="720"></div><div><div class="kicker">Fuse. Awaken. Rise.</div><h3>Three become one.</h3><p>Fuse three demons into a stronger one, awaken hidden classes, and gear them up. The armor actually shows on their blocky bodies.</p></div></article>
-</section>
-
-<section class="gallery">
-  <h2>Screenshots</h2>
-  <div class="grid"><div class="shot"><img src="/img/battle.webp" alt="Demon Rising screenshot" loading="lazy" width="1280" height="720"></div><div class="shot"><img src="/img/hall_en.webp" alt="Demon Rising screenshot" loading="lazy" width="1280" height="720"></div><div class="shot"><img src="/img/worldmap_en.webp" alt="Demon Rising screenshot" loading="lazy" width="1280" height="720"></div><div class="shot"><img src="/img/contract_en.webp" alt="Demon Rising screenshot" loading="lazy" width="1280" height="720"></div><div class="shot"><img src="/img/kill_en.webp" alt="Demon Rising screenshot" loading="lazy" width="1280" height="720"></div><div class="shot"><img src="/img/rank_en.webp" alt="Demon Rising screenshot" loading="lazy" width="1280" height="720"></div></div>
-</section>
-
-<section class="faq">
-  <h2>Questions</h2>
-  <details><summary>Does the AI need internet or an account?</summary><p>No. The AI model ships with the game and runs offline on your PC. No servers, no subscription, nothing you type leaves your computer.</p></details><details><summary>What does the AI actually do?</summary><p>It voices your demons and the heroes you meet: interviews, haggling, council arguments and private talks. The Steam store page lists exactly where AI was used in making the game.</p></details><details><summary>What are the system requirements?</summary><p>Windows 10/11 64-bit. The AI model needs a few GB of disk space and runs best with a dedicated GPU. Full requirements are on the Steam page.</p></details><details><summary>Is there a demo?</summary><p>Yes. The free demo is the whole first chapter.</p></details>
-</section>
-
-<section class="final-cta">
-  <h2>Rise. The demo is free.</h2>
-  <div class="ctas">
-    <a class="btn btn-blood" href="https://store.steampowered.com/app/4773470/?utm_source=site&utm_medium=footer" rel="noopener">Play the free demo</a>
-    <a class="btn btn-gold" href="https://store.steampowered.com/app/4753210/?utm_source=site&utm_medium=footer" rel="noopener">Wishlist on Steam</a>
-  </div>
-</section>
-
-<footer class="foot">
-  <p>Demon Rising · made by one designer, Jestaz Yao · © 2026</p>
-  <p><a href="/blog/">Devlog</a> · <a href="/zh/">中文</a> · <a href="https://store.steampowered.com/app/4753210/" rel="noopener">Steam</a></p>
-</footer>
-
-<script type="module" src="/hero.js"></script>
+</main>
+<script>window.DR = {"brand": "Demon Castle", "depth": "Chamber {n} of {t}", "prologue": "Your castle lies in ruin, your armies all but gone. A greedy king rules the land, hunting down the last demons.\n\nRebuild your forces. Take back what belongs to the Demon Lord.", "replies": [{"say": "Three? ...Fine. Four, and I eat first.", "pop": "Counter-offer!", "shot": "", "bad": false}, {"say": "He... retired. Suddenly. Can we talk about pay?", "pop": "Caught lying!", "shot": "", "bad": true}, {"say": "They nod. 5 souls a day, 40 souls in 2 days. We have an agreement.", "pop": "Satisfaction +10", "shot": "haggle", "bad": false}]};</script>
+<script type="module" src="/castle.js"></script>
+<script src="/journey.js" defer></script>
 </body>
 </html>
