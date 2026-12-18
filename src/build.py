@@ -13,7 +13,7 @@ SRC = os.path.join(ROOT, 'src'); OUT = os.path.join(ROOT, 'public')
 SITE = 'https://demonrisinggame.com'
 DEMO = 'https://store.steampowered.com/app/4773470/?utm_source=site'
 FULL = 'https://store.steampowered.com/app/4753210/?utm_source=site'
-ZH_FONT_SRC = os.environ.get('DR_FONT_DIR', '')  # folder with ark_pixel_12px_zh.ttf + heavy.ttf, only needed to rebuild zh subsets
+ZH_FONT_SRC = os.environ.get('DR_FONT_DIR', os.path.join(ROOT, 'fonts', 'src'))  # full source fonts (OFL), used to cut the Chinese subsets; never deployed
 
 ROOMS = ['gate', 'prologue', 'recruit', 'spire', 'lookout', 'battle', 'hero', 'throne']
 EMBLEM = {'gate': 'castle_core', 'prologue': 'dungeon', 'recruit': 'recruit_office', 'spire': 'armory', 'lookout': 'war_room', 'battle': 'battle', 'hero': 'council', 'throne': 'castle_core'}
@@ -258,7 +258,7 @@ def main():
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, 'zh'))
     for d in ('img', 'shots', 'ui', 'fonts'):
-        shutil.copytree(os.path.join(ROOT, d), os.path.join(OUT, d), ignore=shutil.ignore_patterns('*.txt', '*.hash'))
+        shutil.copytree(os.path.join(ROOT, d), os.path.join(OUT, d), ignore=shutil.ignore_patterns('*.txt', '*.hash', 'src'))
     for lic in ('ark_pixel_OFL.txt', 'lilita_one_OFL.txt'): shutil.copy(os.path.join(ROOT, 'fonts', lic), os.path.join(OUT, 'fonts'))
     for f in ('site.css', 'castle.js', 'journey.js'): shutil.copy(os.path.join(SRC, f), OUT)
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(render('en'))
